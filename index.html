@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senin İçin...</title>
+<style>
+    /* Genel Ayarlar ve Arka Plan */
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #1a1a2e; /* Gece mavisi arka plan, çiçeği ortaya çıkarır */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        overflow: hidden;
+        flex-direction: column;
+    }
+
+    /* Romantik Mesaj Animasyonu */
+    .message {
+        color: #ff9a9e;
+        font-size: 2.2rem;
+        margin-bottom: 70px;
+        opacity: 0;
+        animation: fadeIn 3s ease-in-out forwards;
+        animation-delay: 2.5s; /* Çiçek açtıktan sonra mesaj belirir */
+        text-shadow: 0 0 15px rgba(255, 154, 158, 0.6);
+        text-align: center;
+        z-index: 10;
+    }
+
+    /* Çiçeğin Rüzgarda Sallanma Animasyonu */
+    .flower-container {
+        position: relative;
+        animation: sway 5s ease-in-out infinite alternate;
+        transform-origin: bottom center;
+    }
+
+    /* Gövde (Sap) */
+    .stem {
+        width: 8px;
+        height: 180px;
+        background: linear-gradient(to top, #0a2e11, #2ecc71);
+        border-radius: 4px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+        box-shadow: inset 2px 0 4px rgba(0,0,0,0.3);
+    }
+
+    /* Yapraklar */
+    .leaf {
+        position: absolute;
+        width: 50px;
+        height: 25px;
+        background: linear-gradient(135deg, #27ae60, #2ecc71);
+        border-radius: 50% 0 50% 0;
+        z-index: 0;
+        box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .leaf.left {
+        top: 80px;
+        left: -40px;
+        transform: rotate(-35deg);
+    }
+
+    .leaf.right {
+        top: 120px;
+        left: 0px;
+        transform: rotate(35deg) scaleX(-1);
+    }
+
+    /* Mine Çiçeği Kümesi */
+    .cluster {
+        position: absolute;
+        top: -60px;
+        left: -45px;
+        width: 100px;
+        height: 100px;
+        z-index: 2;
+    }
+
+    /* Kümedeki Minik Çiçekler */
+    .mini-flower {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        animation: bloom 2s ease-out forwards;
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    /* Çiçeklerin kümeye dağılımı ve farklı zamanlarda açmaları */
+    .mf-1 { top: 10px; left: 30px; animation-delay: 0.2s; }
+    .mf-2 { top: 40px; left: 10px; animation-delay: 0.8s; }
+    .mf-3 { top: 40px; left: 50px; animation-delay: 1.2s; }
+    .mf-4 { top: 65px; left: 30px; animation-delay: 1.6s; }
+    .mf-5 { top: 25px; left: -5px; animation-delay: 0.5s; }
+    .mf-6 { top: 25px; left: 65px; animation-delay: 1.0s; }
+    .mf-7 { top: -5px; left: 10px; animation-delay: 0.4s; transform: scale(0.8); }
+
+    /* Taç Yapraklar (Petals) */
+    .petal {
+        position: absolute;
+        width: 14px;
+        height: 22px;
+        background: linear-gradient(135deg, #a64ca6, #e0a3ff); /* Mine çiçeği moru */
+        border-radius: 50% 50% 20% 20%;
+        transform-origin: bottom center;
+        box-shadow: 0 0 10px rgba(224, 163, 255, 0.4);
+        top: 0;
+        left: 13px;
+    }
+
+    /* 5 Yaprağın Dizilimi */
+    .petal:nth-child(1) { transform: rotate(0deg) translateY(-12px); }
+    .petal:nth-child(2) { transform: rotate(72deg) translateY(-12px); }
+    .petal:nth-child(3) { transform: rotate(144deg) translateY(-12px); }
+    .petal:nth-child(4) { transform: rotate(216deg) translateY(-12px); }
+    .petal:nth-child(5) { transform: rotate(288deg) translateY(-12px); }
+
+    /* Çiçek Tomurcuğu / Merkezi */
+    .center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 8px;
+        height: 8px;
+        background-color: #ffeaa7;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 5px #fdcb6e;
+        z-index: 3;
+    }
+
+    /* Uçuşan Sihirli Parıltılar */
+    .sparkle {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        box-shadow: 0 0 10px white;
+        opacity: 0;
+        animation: sparkleAnim 3s ease-in-out infinite;
+    }
+
+    /* Keyframes (Animasyon Kuralları) */
+    @keyframes sway {
+        0% { transform: rotate(-6deg); }
+        100% { transform: rotate(6deg); }
+    }
+
+    @keyframes bloom {
+        0% { opacity: 0; transform: scale(0) rotate(-45deg); }
+        80% { transform: scale(1.1) rotate(10deg); }
+        100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes fadeIn {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes sparkleAnim {
+        0% { opacity: 0; transform: scale(0) translateY(0); }
+        50% { opacity: 1; transform: scale(1.5) translateY(-30px); }
+        100% { opacity: 0; transform: scale(0) translateY(-60px); }
+    }
+
+</style>
+</head>
+<body>
+
+<div class="message">Benim Güzel Mine Çiçeğim...<br><span style="font-size: 1.2rem; color: #fff; font-weight: normal;">Seni Çok Seviyorum Özür Dilerim</span></div>
+
+<div class="flower-container">
+    <div class="sparkle" style="top: -60px; left: -20px; width: 4px; height: 4px; animation-delay: 0.5s;"></div>
+    <div class="sparkle" style="top: -90px; left: 40px; width: 3px; height: 3px; animation-delay: 1.5s;"></div>
+    <div class="sparkle" style="top: -30px; left: 80px; width: 5px; height: 5px; animation-delay: 2.2s;"></div>
+    <div class="sparkle" style="top: -10px; left: -50px; width: 4px; height: 4px; animation-delay: 3s;"></div>
+
+    <div class="cluster">
+        <div class="mini-flower mf-1"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+        <div class="mini-flower mf-2"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+        <div class="mini-flower mf-3"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+        <div class="mini-flower mf-4"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+        <div class="mini-flower mf-5"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+        <div class="mini-flower mf-6"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+        <div class="mini-flower mf-7"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="center"></div></div>
+    </div>
+
+    <div class="leaf left"></div>
+    <div class="leaf right"></div>
+    <div class="stem"></div>
+</div>
+
+</body>
+</html>
